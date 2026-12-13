@@ -3,7 +3,14 @@ import { ListItem } from '@/components/list-item';
 import { Spotify } from '@/components/spotify';
 import { TextLink } from '@/components/text-link';
 
-const projects = [
+type Project = {
+  name: string;
+  description: string;
+  // a man page section, shown after the name like lore(1)
+  section?: string;
+};
+
+const projects: Project[] = [
   {
     name: 'metalloid',
     description:
@@ -18,6 +25,12 @@ const projects = [
     name: 'mactop',
     description:
       "a hardware monitor for apple silicon. i built it to watch my gpu while running metal ml workloads, and to poke at macos's private apis."
+  },
+  {
+    name: 'lore',
+    section: '1',
+    description:
+      'man pages that are nice to read. it parses mdoc and man(7) itself, no groff, puts the examples up front, and jumps straight to the options.'
   }
 ];
 
@@ -116,6 +129,14 @@ export default function Home() {
           {projects.map(project => (
             <ListItem key={project.name}>
               <TextLink href={repoUrl(project.name)}>{project.name}</TextLink>
+              {project.section && (
+                <span
+                  title={`a man page, section ${project.section}`}
+                  className="text-foreground/40"
+                >
+                  ({project.section})
+                </span>
+              )}
               <p className="mt-1">{project.description}</p>
             </ListItem>
           ))}
